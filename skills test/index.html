@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Authentication Page</title>
+
+<style>
+body {
+    font-family: "Times New Roman", serif;
+    background-color: #3f0f0f;
+}
+
+.container {
+    width: 400px;
+    margin: 100px auto;
+    background: white;
+    padding: 20px;
+    border: 2px solid #111016;
+    border-radius: 10px;
+    text-align: center;
+}
+
+h2 {
+    color: #2b2933;
+}
+
+input {
+    width: 90%;
+    padding: 8px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    width: 95%;
+    padding: 8px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.login {
+    background-color: #2d2c35;
+    color: white;
+}
+
+.cancel {
+    background-color: #ccc;
+}
+
+p {
+    font-size: 14px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Login</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button class="login" onclick="login()">Login</button>
+    <button class="cancel" onclick="resetForm()">Cancel</button>
+
+    <p id="message"></p>
+</div>
+
+<script>
+let attempts = 3;
+
+function login() {
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+    let message = document.getElementById("message");
+
+    let correctUsername = "admin";
+    let correctPassword = "1234";
+
+    if (username === correctUsername && password === correctPassword) {
+        message.style.color = "green";
+        message.innerHTML = "Login successful";
+    } else {
+        attempts--;
+        message.style.color = "red";
+        message.innerHTML = "Incorrect. Attempts left: " + attempts;
+
+        if (attempts === 0) {
+            message.innerHTML = "Account locked";
+            document.querySelector(".login").disabled = true;
+        }
+    }
+}
+
+function resetForm() {
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+    document.getElementById("message").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
